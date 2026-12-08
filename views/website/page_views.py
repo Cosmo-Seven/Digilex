@@ -7,8 +7,9 @@ from django.http import JsonResponse, HttpResponse
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth import logout
 from django.core.paginator import Paginator
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 from core.models import (
     BookmarkModel,
     ChapterModel,
@@ -242,6 +243,19 @@ def section_detail(request, section_id):
 @login_required(login_url="/login/")
 def profile(request):
     return render(request, "website/profile.html")
+
+
+@login_required(login_url="/login/")
+@require_http_methods(["GET", "POST"])
+def account_delete(request):
+    if request.method == "POST":
+        user = request.user
+        user.delete()
+        logout(request)
+        messages.success(request, "Your account has been permanently deleted.")
+        return redirect("index")
+
+    return render(request, "website/account_delete.html")
     
 def privacy_policy(request):
     return render(request, "website/privacy_policy.html")  

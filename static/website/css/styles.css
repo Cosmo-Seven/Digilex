@@ -263,6 +263,10 @@ body {
   display: flex;
 }
 
+.content-pane > .screen.active {
+  overflow-y: auto;
+}
+
 .screen-body {
   flex: 1;
   overflow-y: auto;
@@ -1052,6 +1056,54 @@ body {
 
 .bn-item.active {
   color: var(--navy);
+}
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  padding: 18px clamp(18px, 4vw, 48px);
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.site-footer-copyright,
+.site-footer-developer {
+  white-space: nowrap;
+}
+
+.site-footer-links {
+  display: flex;
+  flex-shrink: 0;
+  gap: 18px;
+}
+
+.site-footer a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+
+.site-footer a:hover {
+  color: var(--navy);
+}
+
+@media (max-width: 575px) {
+  .site-footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    padding: 12px 10px;
+    font-size: 11px;
+  }
+
+  .site-footer-links {
+    gap: 12px;
+  }
 }
 
 /* ═══════════════════════════════════════

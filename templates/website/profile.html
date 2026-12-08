@@ -62,37 +62,13 @@
         <h5 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle-fill me-2"></i>Danger Zone</h5>
         <p class="text-muted small mb-4">Once you delete your account, there is no going back. Please be certain.</p>
         
-        <button type="button" class="btn btn-outline-danger w-100 py-2.5 rounded-3 fw-bold" style="font-size: 14px;" data-bs-toggle="modal" data-bs-target="#deleteAccountModal">
+        <a href="{{ account_delete_url }}" class="btn btn-outline-danger w-100 py-2.5 rounded-3 fw-bold text-decoration-none" style="font-size: 14px;">
           <i class="bi bi-trash3 me-2"></i> Delete My Account
-        </button>
+        </a>
       </div>
 
     </div>
   </div>
 </div>
 
-<div class="modal fade" id="deleteAccountModal" tabindex="-1" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered px-3" style="max-width: 400px;">
-    <div class="modal-content border-0 rounded-4 shadow">
-      <div class="modal-header border-0 pt-4 px-4 justify-content-center position-relative">
-        <h5 class="modal-title fw-bold text-dark text-center" id="deleteAccountModalLabel">Are you absolutely sure?</h5>
-        <button type="button" class="btn-close position-absolute end-0 top-0 m-3" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close" style="font-size: 12px;"></button>
-      </div>
-      <div class="modal-body text-center px-4 pb-0 text-secondary" style="font-size: 13.5px; line-height: 1.5;">
-        This action cannot be undone. This will permanently delete your account <strong>@{{ user.username }}</strong> and remove all saved data.
-      </div>
-      <div class="modal-footer border-0 p-4 d-flex flex-column gap-2">
-        <form action="#" method="POST" class="w-100">
-          {% csrf_token %}
-          <button type="submit" class="btn btn-danger w-100 py-2.5 rounded-3 fw-bold" style="font-size: 14px;">
-            Yes, Delete Permanently
-          </button>
-        </form>
-        <button type="button" class="btn btn-light w-100 py-2.5 rounded-3 fw-medium text-secondary border" data-bs-dismiss="modal" style="font-size: 14px;">
-          Cancel
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
 {% endblock %}

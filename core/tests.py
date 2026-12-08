@@ -2,6 +2,42 @@ from django.test import TestCase, Client
 from django.urls import reverse
 from core.models import LawModel, ChapterModel, SectionModel, UserModel
 
+
+class AccountDeletionTestCase(TestCase):
+    def setUp(self):
+        self.user = UserModel.objects.create_user(
+            phone="+959111111111",
+            username="delete-test",
+            email="delete-test@example.com",
+            password="password123",
+            is_active=True,
+        )
+        self.url = reverse("account_delete")
+
+    def test_account_delete_page_requires_authentication(self):
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(reverse("login"), response.url)
+
+    def test_get_displays_confirmation_without_deleting_account(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(UserModel.objects.filter(pk=self.user.pk).exists())
+
+    def test_post_deletes_account_and_logs_user_out(self):
+        self.client.force_login(self.user)
+
+        response = self.client.post(self.url)
+
+        self.assertRedirects(response, reverse("index"))
+        self.assertFalse(UserModel.objects.filter(pk=self.user.pk).exists())
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+
 class LawAccessTestCase(TestCase):
     def setUp(self):
         # Create a pending user who can log in but cannot access paid content yet

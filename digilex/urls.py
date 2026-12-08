@@ -203,6 +203,7 @@ urlpatterns = (
     path("section/<uuid:section_id>/", website_page_views.section_detail, name="section_detail"),
     path("search/", website_page_views.global_search, name="global_search"),
     path("profile/", website_page_views.profile, name="profile"),
+    path("account/delete/", website_page_views.account_delete, name="account_delete"),
     path("privacy/policy/", website_page_views.privacy_policy, name="privacy_policy"),
     path("bookmarks/", website_page_views.bookmarks, name="bookmarks"),
     path("history/", website_page_views.history, name="history"),

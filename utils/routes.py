@@ -39,6 +39,7 @@ def routes(request):
         "chapter_url": reverse_lazy("chapter"),
         "section_url": reverse_lazy("section"),
         "profile_url": reverse_lazy("profile"),
+        "account_delete_url": reverse_lazy("account_delete"),
         "privacy_policy_url": reverse_lazy("privacy_policy"),
         "bookmarks_url": reverse_lazy("bookmarks"),
         "history_url": reverse_lazy("history"),
