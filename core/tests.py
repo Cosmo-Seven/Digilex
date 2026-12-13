@@ -14,11 +14,22 @@ class AccountDeletionTestCase(TestCase):
         )
         self.url = reverse("account_delete")
 
-    def test_account_delete_page_requires_authentication(self):
+    def test_account_delete_page_is_accessible_without_authentication(self):
         response = self.client.get(self.url)
 
-        self.assertEqual(response.status_code, 302)
-        self.assertIn(reverse("login"), response.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Sign in to confirm")
+        self.assertTrue(UserModel.objects.filter(pk=self.user.pk).exists())
+
+    def test_anonymous_account_delete_submission_redirects_to_login(self):
+        response = self.client.post(self.url)
+
+        self.assertRedirects(
+            response,
+            f"{reverse('login')}?next={self.url}",
+            fetch_redirect_response=False,
+        )
+        self.assertTrue(UserModel.objects.filter(pk=self.user.pk).exists())
 
     def test_get_displays_confirmation_without_deleting_account(self):
         self.client.force_login(self.user)

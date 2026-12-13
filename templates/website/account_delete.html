@@ -19,8 +19,13 @@
         </div>
         <h1 class="h4 fw-bold text-dark mb-2">Are you sure you want to delete your account?</h1>
         <p class="text-secondary mb-3">
+          {% if user.is_authenticated %}
           This permanently deletes <strong>@{{ user.username }}</strong> and its associated account data.
           This action cannot be undone.
+          {% else %}
+          Sign in to confirm the permanent deletion of your account and its associated data.
+          This action cannot be undone.
+          {% endif %}
         </p>
 
         <form method="POST">

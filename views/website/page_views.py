@@ -8,6 +8,7 @@ from django.utils.html import escape
 from django.utils.safestring import mark_safe
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
+from django.contrib.auth.views import redirect_to_login
 from django.core.paginator import Paginator
 from django.views.decorators.http import require_http_methods, require_POST
 from core.models import (
@@ -245,9 +246,11 @@ def profile(request):
     return render(request, "website/profile.html")
 
 
-@login_required(login_url="/login/")
 @require_http_methods(["GET", "POST"])
 def account_delete(request):
+    if not request.user.is_authenticated and request.method == "POST":
+        return redirect_to_login(request.get_full_path(), login_url="/login/")
+
     if request.method == "POST":
         user = request.user
         user.delete()
